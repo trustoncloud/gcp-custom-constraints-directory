@@ -53,6 +53,8 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Backup and DR Service**
 
+- [backupdr.googleapis.com/AutoProtectionPolicy](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (5 fields)
+- [backupdr.googleapis.com/AutoProtectionPolicyBinding](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (2 fields)
 - [backupdr.googleapis.com/Backup](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (9 fields)
 - [backupdr.googleapis.com/BackupPlan](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (15 fields)
 - [backupdr.googleapis.com/BackupPlanAssociation](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (3 fields)
@@ -249,7 +251,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [networksecurity.googleapis.com/AuthorizationPolicy](https://docs.cloud.google.com/service-mesh/v1.25/docs/service-routing/custom-constraints) (10 fields)
 - [networksecurity.googleapis.com/ClientTlsPolicy](https://docs.cloud.google.com/service-mesh/v1.25/docs/service-routing/custom-constraints) (7 fields)
 - [networksecurity.googleapis.com/ServerTlsPolicy](https://docs.cloud.google.com/service-mesh/v1.25/docs/service-routing/custom-constraints) (10 fields)
-- [networkservices.googleapis.com/EndpointPolicy](https://docs.cloud.google.com/service-mesh/v1.25/docs/service-routing/custom-constraints) (10 fields)
+- [networkservices.googleapis.com/EndpointPolicy](https://docs.cloud.google.com/service-mesh/v1.25/docs/service-routing/custom-constraints) (9 fields)
 - [networkservices.googleapis.com/Gateway](https://docs.cloud.google.com/service-mesh/v1.25/docs/service-routing/custom-constraints) (16 fields)
 - [networkservices.googleapis.com/GrpcRoute](https://docs.cloud.google.com/service-mesh/v1.25/docs/service-routing/custom-constraints) (23 fields)
 - [networkservices.googleapis.com/HttpRoute](https://docs.cloud.google.com/service-mesh/v1.25/docs/service-routing/custom-constraints) (73 fields)
@@ -539,8 +541,8 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Private Service Connect**
 
-- [compute.googleapis.com/NetworkAttachment](https://docs.cloud.google.com/compute/docs/access/custom-constraints)
-- [compute.googleapis.com/ServiceAttachment](https://docs.cloud.google.com/compute/docs/access/custom-constraints)
+- [compute.googleapis.com/NetworkAttachment](https://docs.cloud.google.com/vpc/docs/custom-constraints) (6 fields)
+- [compute.googleapis.com/ServiceAttachment](https://docs.cloud.google.com/vpc/docs/custom-constraints) (16 fields)
 
 **Privileged Access Manager**
 
@@ -603,7 +605,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Service Management**
 
-- [servicemanagement.googleapis.com/Service](https://docs.cloud.google.com/service-infrastructure/docs/service-management/custom-constraints) (133 fields)
+- [servicemanagement.googleapis.com/Service](https://docs.cloud.google.com/service-infrastructure/docs/service-management/custom-constraints) (142 fields)
 
 **Service Networking**
 
