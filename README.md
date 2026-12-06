@@ -568,7 +568,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Secret Manager**
 
-- [secretmanager.googleapis.com/Secret](https://docs.cloud.google.com/secret-manager/docs/secret-manager-custom-constraints) (7 fields)
+- [secretmanager.googleapis.com/Secret](https://docs.cloud.google.com/secret-manager/docs/secret-manager-custom-constraints) (8 fields)
 
 **Secure Source Manager**
 

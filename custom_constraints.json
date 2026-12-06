@@ -8273,6 +8273,7 @@
         "resource.expireTime",
         "resource.rotation.nextRotationTime",
         "resource.rotation.rotationPeriod",
+        "resource.secretType",
         "resource.topics.name",
         "resource.versionAliases",
         "resource.versionDestroyTtl"
