@@ -13,7 +13,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Agent Identity API**
 
-- [agentidentity.googleapis.com/AuthProvider](https://docs.cloud.google.com/iam/docs/agent-identity-custom-constraints) (12 fields)
+- [agentidentity.googleapis.com/AuthProvider](https://docs.cloud.google.com/iam/docs/agent-identity-custom-constraints) (21 fields)
 
 **Agent Registry**
 
@@ -112,7 +112,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Certificate Manager**
 
-- [certificatemanager.googleapis.com/Certificate](https://docs.cloud.google.com/certificate-manager/docs/custom-constraints) (7 fields)
+- [certificatemanager.googleapis.com/Certificate](https://docs.cloud.google.com/certificate-manager/docs/custom-constraints) (8 fields)
 - [certificatemanager.googleapis.com/CertificateIssuanceConfig](https://docs.cloud.google.com/certificate-manager/docs/custom-constraints) (6 fields)
 - [certificatemanager.googleapis.com/CertificateMap](https://docs.cloud.google.com/certificate-manager/docs/custom-constraints) (2 fields)
 - [certificatemanager.googleapis.com/CertificateMapEntry](https://docs.cloud.google.com/certificate-manager/docs/custom-constraints) (5 fields)
@@ -143,22 +143,22 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Cloud Data Fusion**
 
 - [datafusion.googleapis.com/DnsPeering](https://docs.cloud.google.com/data-fusion/docs/how-to/create-custom-constraints) (5 fields)
-- [datafusion.googleapis.com/Instance](https://docs.cloud.google.com/data-fusion/docs/how-to/create-custom-constraints) (27 fields)
+- [datafusion.googleapis.com/Instance](https://docs.cloud.google.com/data-fusion/docs/how-to/create-custom-constraints) (29 fields)
 
 **Cloud Deploy**
 
 - [clouddeploy.googleapis.com/Automation](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (25 fields)
-- [clouddeploy.googleapis.com/CustomTargetType](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (14 fields)
-- [clouddeploy.googleapis.com/DeliveryPipeline](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (37 fields)
+- [clouddeploy.googleapis.com/CustomTargetType](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (22 fields)
+- [clouddeploy.googleapis.com/DeliveryPipeline](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (103 fields)
 - [clouddeploy.googleapis.com/DeployPolicy](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (16 fields)
-- [clouddeploy.googleapis.com/Release](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (9 fields)
+- [clouddeploy.googleapis.com/Release](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (15 fields)
 - [clouddeploy.googleapis.com/Rollout](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (4 fields)
 - [clouddeploy.googleapis.com/Target](https://docs.cloud.google.com/deploy/docs/custom-org-policy) (29 fields)
 
 **Cloud DNS**
 
-- [dns.googleapis.com/ManagedZone](https://docs.cloud.google.com/dns/docs/create-custom-constraints) (17 fields)
-- [dns.googleapis.com/Policy](https://docs.cloud.google.com/dns/docs/create-custom-constraints) (9 fields)
+- [dns.googleapis.com/ManagedZone](https://docs.cloud.google.com/dns/docs/create-custom-constraints) (18 fields)
+- [dns.googleapis.com/Policy](https://docs.cloud.google.com/dns/docs/create-custom-constraints) (10 fields)
 - [dns.googleapis.com/ResourceRecordSet](https://docs.cloud.google.com/dns/docs/create-custom-constraints) (46 fields)
 - [dns.googleapis.com/ResponsePolicy](https://docs.cloud.google.com/dns/docs/create-custom-constraints) (4 fields)
 - [dns.googleapis.com/ResponsePolicyRule](https://docs.cloud.google.com/dns/docs/create-custom-constraints) (49 fields)
@@ -172,7 +172,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [healthcare.googleapis.com/ConsentStore](https://docs.cloud.google.com/healthcare-api/docs/custom-org-policy) (3 fields)
 - [healthcare.googleapis.com/Dataset](https://docs.cloud.google.com/healthcare-api/docs/custom-org-policy) (3 fields)
 - [healthcare.googleapis.com/DicomStore](https://docs.cloud.google.com/healthcare-api/docs/custom-org-policy) (7 fields)
-- [healthcare.googleapis.com/FhirStore](https://docs.cloud.google.com/healthcare-api/docs/custom-org-policy) (55 fields)
+- [healthcare.googleapis.com/FhirStore](https://docs.cloud.google.com/healthcare-api/docs/custom-org-policy) (56 fields)
 - [healthcare.googleapis.com/Hl7V2Store](https://docs.cloud.google.com/healthcare-api/docs/custom-org-policy) (14 fields)
 
 **Cloud Interconnect**
@@ -291,9 +291,9 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Compute Engine**
 
 - [compute.googleapis.com/CrossSiteNetwork](https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/custom-constraints) (2 fields)
-- [compute.googleapis.com/Disk](https://docs.cloud.google.com/compute/docs/access/custom-constraints) (6 fields)
+- [compute.googleapis.com/Disk](https://docs.cloud.google.com/compute/docs/access/custom-constraints) (7 fields)
 - [compute.googleapis.com/Image](https://docs.cloud.google.com/compute/docs/access/custom-constraints) (1 field)
-- [compute.googleapis.com/Instance](https://docs.cloud.google.com/compute/docs/access/custom-constraints) (34 fields)
+- [compute.googleapis.com/Instance](https://docs.cloud.google.com/compute/docs/access/custom-constraints) (56 fields)
 - [compute.googleapis.com/PreviewFeature](https://docs.cloud.google.com/compute/docs/access/custom-constraints)
 - [compute.googleapis.com/WireGroup](https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/custom-constraints) (9 fields)
 
@@ -303,10 +303,10 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Database Migration Service**
 
-- [datamigration.googleapis.com/ConnectionProfile](https://docs.cloud.google.com/database-migration/docs/custom-constraints) (89 fields)
+- [datamigration.googleapis.com/ConnectionProfile](https://docs.cloud.google.com/database-migration/docs/custom-constraints) (96 fields)
 - [datamigration.googleapis.com/ConversionWorkspace](https://docs.cloud.google.com/database-migration/docs/custom-constraints) (9 fields)
-- [datamigration.googleapis.com/MigrationJob](https://docs.cloud.google.com/database-migration/docs/custom-constraints) (50 fields)
-- [datamigration.googleapis.com/PrivateConnection](https://docs.cloud.google.com/database-migration/docs/custom-constraints) (5 fields)
+- [datamigration.googleapis.com/MigrationJob](https://docs.cloud.google.com/database-migration/docs/custom-constraints) (62 fields)
+- [datamigration.googleapis.com/PrivateConnection](https://docs.cloud.google.com/database-migration/docs/custom-constraints) (6 fields)
 
 **Dataflow**
 
@@ -314,14 +314,14 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Dataform**
 
-- [dataform.googleapis.com/CompilationResult](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (14 fields)
+- [dataform.googleapis.com/CompilationResult](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (17 fields)
 - [dataform.googleapis.com/Folder](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (2 fields)
-- [dataform.googleapis.com/ReleaseConfig](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (17 fields)
-- [dataform.googleapis.com/Repository](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (18 fields)
+- [dataform.googleapis.com/ReleaseConfig](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (20 fields)
+- [dataform.googleapis.com/Repository](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (16 fields)
 - [dataform.googleapis.com/TeamFolder](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (1 field)
-- [dataform.googleapis.com/WorkflowConfig](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (23 fields)
-- [dataform.googleapis.com/WorkflowInvocation](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (14 fields)
-- [dataform.googleapis.com/Workspace](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (1 field)
+- [dataform.googleapis.com/WorkflowConfig](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (20 fields)
+- [dataform.googleapis.com/WorkflowInvocation](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (11 fields)
+- [dataform.googleapis.com/Workspace](https://docs.cloud.google.com/dataform/docs/create-custom-constraints) (5 fields)
 
 **Dataproc Metastore**
 
@@ -331,9 +331,9 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Datastream**
 
-- [datastream.googleapis.com/ConnectionProfile](https://docs.cloud.google.com/datastream/docs/custom-constraints) (38 fields)
+- [datastream.googleapis.com/ConnectionProfile](https://docs.cloud.google.com/datastream/docs/custom-constraints) (50 fields)
 - [datastream.googleapis.com/PrivateConnection](https://docs.cloud.google.com/datastream/docs/custom-constraints) (4 fields)
-- [datastream.googleapis.com/Stream](https://docs.cloud.google.com/datastream/docs/custom-constraints) (179 fields)
+- [datastream.googleapis.com/Stream](https://docs.cloud.google.com/datastream/docs/custom-constraints) (256 fields)
 
 **Developer Connect**
 
@@ -344,7 +344,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Document AI**
 
 - [documentai.googleapis.com/Processor](https://docs.cloud.google.com/document-ai/docs/custom-org-policies) (3 fields)
-- [documentai.googleapis.com/ProcessorVersion](https://docs.cloud.google.com/document-ai/docs/custom-org-policies) (1 field)
+- [documentai.googleapis.com/ProcessorVersion](https://docs.cloud.google.com/document-ai/docs/custom-org-policies) (2 fields)
 
 **Essential Contacts**
 
@@ -355,21 +355,21 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [eventarc.googleapis.com/Channel](https://docs.cloud.google.com/eventarc/standard/docs/custom-constraints) (3 fields)
 - [eventarc.googleapis.com/ChannelConnection](https://docs.cloud.google.com/eventarc/standard/docs/custom-constraints) (3 fields)
 - [eventarc.googleapis.com/Enrollment](https://docs.cloud.google.com/eventarc/advanced/docs/custom-constraints) (6 fields)
-- [eventarc.googleapis.com/GoogleApiSource](https://docs.cloud.google.com/eventarc/advanced/docs/custom-constraints) (6 fields)
+- [eventarc.googleapis.com/GoogleApiSource](https://docs.cloud.google.com/eventarc/advanced/docs/custom-constraints) (8 fields)
 - [eventarc.googleapis.com/GoogleChannelConfig](https://docs.cloud.google.com/eventarc/standard/docs/custom-constraints) (2 fields)
 - [eventarc.googleapis.com/MessageBus](https://docs.cloud.google.com/eventarc/advanced/docs/custom-constraints) (5 fields)
 - [eventarc.googleapis.com/Pipeline](https://docs.cloud.google.com/eventarc/advanced/docs/custom-constraints) (23 fields)
-- [eventarc.googleapis.com/Trigger](https://docs.cloud.google.com/eventarc/standard/docs/custom-constraints) (20 fields)
+- [eventarc.googleapis.com/Trigger](https://docs.cloud.google.com/eventarc/standard/docs/custom-constraints) (21 fields)
 
 **Filestore**
 
 - [file.googleapis.com/Backup](https://docs.cloud.google.com/filestore/docs/create-custom-constraints) (4 fields)
-- [file.googleapis.com/Instance](https://docs.cloud.google.com/filestore/docs/create-custom-constraints) (29 fields)
+- [file.googleapis.com/Instance](https://docs.cloud.google.com/filestore/docs/create-custom-constraints) (30 fields)
 - [file.googleapis.com/Snapshot](https://docs.cloud.google.com/filestore/docs/create-custom-constraints) (1 field)
 
 **Firestore**
 
-- [firestore.googleapis.com/Database](https://docs.cloud.google.com/firestore/docs/custom-constraints) (8 fields)
+- [firestore.googleapis.com/Database](https://docs.cloud.google.com/firestore/docs/custom-constraints) (14 fields)
 
 **Gemini Enterprise Agent Platform**
 
@@ -457,10 +457,10 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [iam.googleapis.com/AllowPolicy](https://docs.cloud.google.com/iam/docs/org-policy-custom-constraints) (2 fields)
 - [iam.googleapis.com/ServiceAccount](https://docs.cloud.google.com/iam/docs/service-accounts-custom-constraints)
 - [iam.googleapis.com/ServiceAccountKey](https://docs.cloud.google.com/iam/docs/service-accounts-custom-constraints)
-- [iam.googleapis.com/WorkloadIdentityPool](https://docs.cloud.google.com/iam/docs/workload-identity-federation-custom-constraints) (13 fields)
+- [iam.googleapis.com/WorkloadIdentityPool](https://docs.cloud.google.com/iam/docs/workload-identity-federation-custom-constraints) (11 fields)
 - [iam.googleapis.com/WorkloadIdentityPoolManagedIdentity](https://docs.cloud.google.com/iam/docs/managed-workload-identity-custom-constraints) (3 fields)
 - [iam.googleapis.com/WorkloadIdentityPoolNamespace](https://docs.cloud.google.com/iam/docs/managed-workload-identity-custom-constraints) (3 fields)
-- [iam.googleapis.com/WorkloadIdentityPoolProvider](https://docs.cloud.google.com/iam/docs/workload-identity-federation-custom-constraints) (15 fields)
+- [iam.googleapis.com/WorkloadIdentityPoolProvider](https://docs.cloud.google.com/iam/docs/workload-identity-federation-custom-constraints) (13 fields)
 - [iam.googleapis.com/WorkloadIdentityPoolProviderKey](https://docs.cloud.google.com/iam/docs/workload-identity-federation-custom-constraints) (3 fields)
 
 **Identity Platform**
@@ -504,7 +504,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Managed Service for Apache Airflow**
 
-- [composer.googleapis.com/Environment](https://docs.cloud.google.com/composer/docs/latest/create-custom-constraints) (52 fields)
+- [composer.googleapis.com/Environment](https://docs.cloud.google.com/composer/docs/latest/create-custom-constraints) (53 fields)
 
 **Managed Service for Apache Kafka**
 
@@ -634,7 +634,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Vertex AI Pipelines**
 
-- [aiplatform.googleapis.com/PipelineJob](https://docs.cloud.google.com/vertex-ai/docs/pipelines/use-custom-constraints) (21 fields)
+- [aiplatform.googleapis.com/PipelineJob](https://docs.cloud.google.com/vertex-ai/docs/pipelines/use-custom-constraints) (16 fields)
 
 **Vertex ML Metadata**
 
