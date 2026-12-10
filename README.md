@@ -9,7 +9,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [accesscontextmanager.googleapis.com/AccessLevel](https://docs.cloud.google.com/access-context-manager/docs/custom-constraints) (17 fields)
 - [accesscontextmanager.googleapis.com/AccessPolicy](https://docs.cloud.google.com/access-context-manager/docs/custom-constraints) (3 fields)
 - [accesscontextmanager.googleapis.com/AuthorizedOrgsDesc](https://docs.cloud.google.com/access-context-manager/docs/custom-constraints) (4 fields)
-- [accesscontextmanager.googleapis.com/ServicePerimeter](https://docs.cloud.google.com/access-context-manager/docs/custom-constraints) (46 fields)
+- [accesscontextmanager.googleapis.com/ServicePerimeter](https://docs.cloud.google.com/access-context-manager/docs/custom-constraints) (56 fields)
 
 **Agent Identity API**
 
@@ -33,7 +33,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **API keys**
 
-- [apikeys.googleapis.com/Key](https://docs.cloud.google.com/api-keys/docs/custom-constraints) (9 fields)
+- [apikeys.googleapis.com/Key](https://docs.cloud.google.com/api-keys/docs/custom-constraints) (10 fields)
 
 **Application Integration**
 
@@ -56,9 +56,9 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [backupdr.googleapis.com/AutoProtectionPolicy](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (5 fields)
 - [backupdr.googleapis.com/AutoProtectionPolicyBinding](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (2 fields)
 - [backupdr.googleapis.com/Backup](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (9 fields)
-- [backupdr.googleapis.com/BackupPlan](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (15 fields)
+- [backupdr.googleapis.com/BackupPlan](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (20 fields)
 - [backupdr.googleapis.com/BackupPlanAssociation](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (3 fields)
-- [backupdr.googleapis.com/BackupVault](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (4 fields)
+- [backupdr.googleapis.com/BackupVault](https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints) (6 fields)
 
 **Backup for GKE**
 
@@ -92,12 +92,12 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [bigqueryreservation.googleapis.com/BiReservation](https://docs.cloud.google.com/bigquery/docs/custom-constraints) (5 fields)
 - [bigqueryreservation.googleapis.com/CapacityCommitment](https://docs.cloud.google.com/bigquery/docs/custom-constraints) (4 fields)
 - [bigqueryreservation.googleapis.com/Reservation](https://docs.cloud.google.com/bigquery/docs/custom-constraints) (12 fields)
-- [bigqueryreservation.googleapis.com/ReservationAssignment](https://docs.cloud.google.com/bigquery/docs/custom-constraints) (4 fields)
+- [bigqueryreservation.googleapis.com/ReservationAssignment](https://docs.cloud.google.com/bigquery/docs/custom-constraints) (5 fields)
 
 **BigQuery sharing**
 
 - [analyticshub.googleapis.com/DataExchange](https://docs.cloud.google.com/bigquery/docs/analytics-hub-custom-constraints) (7 fields)
-- [analyticshub.googleapis.com/Listing](https://docs.cloud.google.com/bigquery/docs/analytics-hub-custom-constraints) (25 fields)
+- [analyticshub.googleapis.com/Listing](https://docs.cloud.google.com/bigquery/docs/analytics-hub-custom-constraints) (26 fields)
 
 **Binary Authorization**
 
@@ -124,21 +124,21 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [bigtableadmin.googleapis.com/AppProfile](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (7 fields)
 - [bigtableadmin.googleapis.com/Backup](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (5 fields)
 - [bigtableadmin.googleapis.com/Cluster](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (10 fields)
-- [bigtableadmin.googleapis.com/Instance](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (2 fields)
+- [bigtableadmin.googleapis.com/Instance](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (3 fields)
 - [bigtableadmin.googleapis.com/LogicalView](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (2 fields)
 - [bigtableadmin.googleapis.com/MaterializedView](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (2 fields)
-- [bigtableadmin.googleapis.com/SchemaBundle](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (2 fields)
+- [bigtableadmin.googleapis.com/SchemaBundle](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (3 fields)
 - [bigtableadmin.googleapis.com/Table](https://docs.cloud.google.com/bigtable/docs/custom-constraints) (5 fields)
 
 **Cloud Build**
 
 - [cloudbuild.googleapis.com/BitbucketServerConfig](https://docs.cloud.google.com/build/docs/custom-constraints) (10 fields)
-- [cloudbuild.googleapis.com/Build](https://docs.cloud.google.com/build/docs/custom-constraints) (95 fields)
+- [cloudbuild.googleapis.com/Build](https://docs.cloud.google.com/build/docs/custom-constraints) (101 fields)
 - [cloudbuild.googleapis.com/BuildTrigger](https://docs.cloud.google.com/build/docs/custom-constraints) (159 fields)
 - [cloudbuild.googleapis.com/Connection](https://docs.cloud.google.com/build/docs/custom-constraints) (33 fields)
 - [cloudbuild.googleapis.com/GithubEnterpriseConfig](https://docs.cloud.google.com/build/docs/custom-constraints) (11 fields)
 - [cloudbuild.googleapis.com/Repository](https://docs.cloud.google.com/build/docs/custom-constraints) (3 fields)
-- [cloudbuild.googleapis.com/WorkerPool](https://docs.cloud.google.com/build/docs/custom-constraints) (10 fields)
+- [cloudbuild.googleapis.com/WorkerPool](https://docs.cloud.google.com/build/docs/custom-constraints) (11 fields)
 
 **Cloud Data Fusion**
 
@@ -490,11 +490,11 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Knowledge Catalog**
 
-- [dataplex.googleapis.com/AspectType](https://docs.cloud.google.com/dataplex/docs/dataplex-custom-constraints) (18 fields)
-- [dataplex.googleapis.com/DataScan](https://docs.cloud.google.com/dataplex/docs/dataplex-custom-constraints) (46 fields)
-- [dataplex.googleapis.com/EntryGroup](https://docs.cloud.google.com/dataplex/docs/dataplex-custom-constraints) (2 fields)
+- [dataplex.googleapis.com/AspectType](https://docs.cloud.google.com/dataplex/docs/dataplex-custom-constraints) (19 fields)
+- [dataplex.googleapis.com/DataScan](https://docs.cloud.google.com/dataplex/docs/dataplex-custom-constraints) (64 fields)
+- [dataplex.googleapis.com/EntryGroup](https://docs.cloud.google.com/dataplex/docs/dataplex-custom-constraints) (3 fields)
 - [dataplex.googleapis.com/EntryType](https://docs.cloud.google.com/dataplex/docs/dataplex-custom-constraints) (7 fields)
-- [dataplex.googleapis.com/MetadataJob](https://docs.cloud.google.com/dataplex/docs/dataplex-custom-constraints) (15 fields)
+- [dataplex.googleapis.com/MetadataJob](https://docs.cloud.google.com/dataplex/docs/dataplex-custom-constraints) (18 fields)
 
 **Live Stream API**
 
@@ -576,18 +576,18 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Security Command Center**
 
-- [securitycenter.googleapis.com/BigQueryExport](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (3 fields)
+- [securitycenter.googleapis.com/BigQueryExport](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (4 fields)
 - [securitycenter.googleapis.com/ContainerThreatDetectionSettings](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (3 fields)
 - [securitycenter.googleapis.com/EventThreatDetectionSettings](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (3 fields)
 - [securitycenter.googleapis.com/MuteConfig](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (4 fields)
-- [securitycenter.googleapis.com/NotificationConfig](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (3 fields)
+- [securitycenter.googleapis.com/NotificationConfig](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (4 fields)
 - [securitycenter.googleapis.com/ResourceValueConfig](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (8 fields)
 - [securitycenter.googleapis.com/SecurityHealthAnalyticsSettings](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (3 fields)
 - [securitycenter.googleapis.com/VirtualMachineThreatDetectionSettings](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (3 fields)
 - [securitycenter.googleapis.com/WebSecurityScannerSettings](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (3 fields)
-- [securitycentermanagement.googleapis.com/EventThreatDetectionCustomModule](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (5 fields)
-- [securitycentermanagement.googleapis.com/SecurityCenterService](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (3 fields)
-- [securitycentermanagement.googleapis.com/SecurityHealthAnalyticsCustomModule](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (8 fields)
+- [securitycentermanagement.googleapis.com/EventThreatDetectionCustomModule](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (6 fields)
+- [securitycentermanagement.googleapis.com/SecurityCenterService](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (4 fields)
+- [securitycentermanagement.googleapis.com/SecurityHealthAnalyticsCustomModule](https://docs.cloud.google.com/security-command-center/docs/org-policy-custom-constraints) (10 fields)
 
 **security posture**
 
