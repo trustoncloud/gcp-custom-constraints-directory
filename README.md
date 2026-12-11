@@ -263,7 +263,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Cloud SQL**
 
 - [sqladmin.googleapis.com/BackupRun](https://docs.cloud.google.com/sql/docs/mysql/org-policy/custom-org-policy) (2 fields)
-- [sqladmin.googleapis.com/Instance](https://docs.cloud.google.com/sql/docs/mysql/org-policy/custom-org-policy) (79 fields)
+- [sqladmin.googleapis.com/Instance](https://docs.cloud.google.com/sql/docs/mysql/org-policy/custom-org-policy) (121 fields)
 
 **Cloud Storage**
 
@@ -537,7 +537,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [networkconnectivity.googleapis.com/InternalRange](https://docs.cloud.google.com/vpc/docs/custom-constraints) (15 fields)
 - [networkconnectivity.googleapis.com/PolicyBasedRoute](https://docs.cloud.google.com/vpc/docs/custom-constraints) (11 fields)
 - [networkconnectivity.googleapis.com/RegionalEndpoint](https://docs.cloud.google.com/vpc/docs/custom-constraints) (6 fields)
-- [networkconnectivity.googleapis.com/Spoke](https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/how-to/org-policy-constraints) (29 fields)
+- [networkconnectivity.googleapis.com/Spoke](https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/how-to/org-policy-constraints) (31 fields)
 
 **Private Service Connect**
 
