@@ -267,7 +267,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Cloud Storage**
 
-- [storage.googleapis.com/Bucket](https://docs.cloud.google.com/storage/docs/custom-constraints) (42 fields)
+- [storage.googleapis.com/Bucket](https://docs.cloud.google.com/storage/docs/custom-constraints) (45 fields)
 
 **Cloud VPN**
 
