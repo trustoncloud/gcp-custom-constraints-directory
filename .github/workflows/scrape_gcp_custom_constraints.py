@@ -24,7 +24,9 @@ OVERWRITE_URL = {
     'https://docs.cloud.google.com/service-mesh/docs/service-routing/custom-constraints',
     'https://docs.cloud.google.com/connectors/docs/custom-constraints': 'https://docs.cloud.google.com/integration-connectors/docs/custom-constraints',
 }
-URLS_WITH_TEMPORARY_ISSUES = {}
+URLS_WITH_TEMPORARY_ISSUES = {
+    'https://docs.cloud.google.com/storage/docs/batch-operations/custom-constraints': datetime(2027, 1, 12, tzinfo=timezone.utc)
+}
 '''
 Usage of URLS_WITH_TEMPORARY_ISSUES. Add the URL and the date when the error should resurface
 {
