@@ -1,46 +1,57 @@
-import requests
-from bs4 import BeautifulSoup
 import json
+import random
 import re
 import time
-import random
-from datetime import datetime, timezone
+from collections import Counter
+from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import NotRequired, TypedDict, cast
 from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup, Tag
 
 BASE_URL = "https://docs.cloud.google.com"
 MAIN_URL = "https://docs.cloud.google.com/resource-manager/docs/organization-policy/custom-constraint-supported-services"
 
 OVERWRITE_URL = {
-    'https://docs.cloud.google.com/resource-manager/docs/organization-policy/certificate-authority-service/docs/custom-constraints': 'https://docs.cloud.google.com/certificate-authority-service/docs/custom-constraints',
-    'https://docs.cloud.google.com/organization-policy/reference/certificate-authority-service/docs/custom-constraints': 'https://docs.cloud.google.com/certificate-authority-service/docs/custom-constraints',
-    'https://docs.cloud.google.com/vertex-ai/docs/prediction/custom-constraints': 'https://docs.cloud.google.com/vertex-ai/docs/predictions/custom-constraints',
-    'https://docs.cloud.google.com/backup-disaster-recovery/docs/custom-constraints': 'https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints',
-    'https://docs.cloud.google.com/resource-manager/docs/organization-policy/artifact-analysis/docs/custom-constraints': 'https://docs.cloud.google.com/artifact-analysis/docs/custom-constraints',
-    'https://docs.cloud.google.com/dataproc-serverless/docs/guides/dataproc-serverless-custom-constraints': 'https://docs.cloud.google.com/managed-spark/docs/guides/custom-constraints-serverless',
-    'https://docs.cloud.google.com/organization-policy/reference/artifact-analysis/docs/custom-constraints': 'https://docs.cloud.google.com/artifact-analysis/docs/custom-constraints',
-    'https://docs.cloud.google.com/service-mesh/docs/custom-constraints': 
-    'https://docs.cloud.google.com/service-mesh/docs/service-routing/custom-constraints',
-    'https://docs.cloud.google.com/connectors/docs/custom-constraints': 'https://docs.cloud.google.com/integration-connectors/docs/custom-constraints',
+    "https://docs.cloud.google.com/resource-manager/docs/organization-policy/certificate-authority-service/docs/custom-constraints": "https://docs.cloud.google.com/certificate-authority-service/docs/custom-constraints",
+    "https://docs.cloud.google.com/organization-policy/reference/certificate-authority-service/docs/custom-constraints": "https://docs.cloud.google.com/certificate-authority-service/docs/custom-constraints",
+    "https://docs.cloud.google.com/vertex-ai/docs/prediction/custom-constraints": "https://docs.cloud.google.com/vertex-ai/docs/predictions/custom-constraints",
+    "https://docs.cloud.google.com/backup-disaster-recovery/docs/custom-constraints": "https://docs.cloud.google.com/backup-disaster-recovery/docs/customconstraints",
+    "https://docs.cloud.google.com/resource-manager/docs/organization-policy/artifact-analysis/docs/custom-constraints": "https://docs.cloud.google.com/artifact-analysis/docs/custom-constraints",
+    "https://docs.cloud.google.com/dataproc-serverless/docs/guides/dataproc-serverless-custom-constraints": "https://docs.cloud.google.com/managed-spark/docs/guides/custom-constraints-serverless",
+    "https://docs.cloud.google.com/organization-policy/reference/artifact-analysis/docs/custom-constraints": "https://docs.cloud.google.com/artifact-analysis/docs/custom-constraints",
+    "https://docs.cloud.google.com/service-mesh/docs/custom-constraints": "https://docs.cloud.google.com/service-mesh/docs/service-routing/custom-constraints",
+    "https://docs.cloud.google.com/connectors/docs/custom-constraints": "https://docs.cloud.google.com/integration-connectors/docs/custom-constraints",
 }
+# Ignore a missing page only until its deadline, then surface the 404 again.
 URLS_WITH_TEMPORARY_ISSUES = {
-    'https://docs.cloud.google.com/storage/docs/batch-operations/custom-constraints': datetime(2027, 1, 12, tzinfo=timezone.utc)
+    "https://docs.cloud.google.com/storage/docs/batch-operations/custom-constraints": datetime(
+        2027, 1, 12, tzinfo=UTC
+    )
 }
-'''
-Usage of URLS_WITH_TEMPORARY_ISSUES. Add the URL and the date when the error should resurface
-{
-    'https://docs.cloud.google.com/dataform/docs/create-custom-constraints': datetime(2025, 11, 3, tzinfo=timezone.utc)
-}
-'''
 
 MAX_HTTP_RETRIES = 5
 MAX_BACKOFF_SECONDS = 300  # 5 minutes
 REQUEST_TIMEOUT_SECONDS = 30
 
 
+class Constraint(TypedDict):
+    """A supported resource with fields populated after fetching its documentation."""
 
-def _http_get_with_retry(url: str, *, timeout_seconds: int = REQUEST_TIMEOUT_SECONDS) -> requests.Response:
+    service: str | None
+    namespace: str
+    resource_type: str
+    launch_status: str
+    doc_url: str | None
+    fields: NotRequired[list[str]]
+
+
+def _http_get_with_retry(
+    url: str, *, timeout_seconds: int = REQUEST_TIMEOUT_SECONDS
+) -> requests.Response:
     start_time = time.monotonic()
     last_exc: Exception | None = None
 
@@ -49,28 +60,29 @@ def _http_get_with_retry(url: str, *, timeout_seconds: int = REQUEST_TIMEOUT_SEC
             resp = requests.get(url, timeout=timeout_seconds)
             resp.raise_for_status()
             return resp
-        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+        except (
+            requests.exceptions.Timeout,
+            requests.exceptions.ConnectionError,
+        ) as exc:
             last_exc = exc
         except requests.exceptions.HTTPError as exc:
             last_exc = exc
-            status_code: Any = getattr(getattr(exc, "response", None), "status_code", None)
-            if status_code not in (429, 500, 502, 503, 504):
+            if exc.response is None or exc.response.status_code not in (
+                429,
+                500,
+                502,
+                503,
+                504,
+            ):
                 raise
 
-        if attempt == MAX_HTTP_RETRIES - 1:
-            raise
+        remaining_window = MAX_BACKOFF_SECONDS - (time.monotonic() - start_time)
+        if attempt == MAX_HTTP_RETRIES - 1 or remaining_window <= 0:
+            break
 
-        elapsed = time.monotonic() - start_time
-        if elapsed >= MAX_BACKOFF_SECONDS:
-            raise
-
-        backoff = min(2 ** attempt, MAX_BACKOFF_SECONDS)
+        backoff = min(2**attempt, MAX_BACKOFF_SECONDS)
         jitter_factor = random.uniform(0.5, 1.5)
         sleep_seconds = backoff * jitter_factor
-
-        remaining_window = MAX_BACKOFF_SECONDS - elapsed
-        if remaining_window <= 0:
-            raise
 
         sleep_seconds = min(sleep_seconds, remaining_window)
         time.sleep(sleep_seconds)
@@ -80,22 +92,29 @@ def _http_get_with_retry(url: str, *, timeout_seconds: int = REQUEST_TIMEOUT_SEC
     raise RuntimeError(f"HTTP GET failed without exception for url={url!r}")
 
 
-def fetch_main_table():
+def fetch_main_table() -> Tag:
+    """Return the supported service resources table from the documentation.
+
+    Raises:
+        requests.RequestException: The services page could not be fetched.
+        ValueError: The supported resources table is missing.
+    """
     resp = _http_get_with_retry(MAIN_URL)
     soup = BeautifulSoup(resp.text, "html.parser")
-    # Find the table after the "Supported service resources" heading
     heading = soup.find(id="supported_service_resources")
-    table = None
-    for sib in heading.find_all_next():
-        if sib.name == "table":
-            table = sib
-            break
-    if not table:
-        raise Exception("Could not find supported service resources table")
+    table = cast(Tag | None, heading.find_next("table")) if heading else None
+    if table is None:
+        raise ValueError("Could not find supported service resources table")
     return table
 
-def parse_table(table):
-    constraints = []
+
+def parse_table(table: Tag) -> list[Constraint]:
+    """Return resource metadata and resolved documentation URLs from the services table.
+
+    Args:
+        table: The supported service resources table.
+    """
+    constraints: list[Constraint] = []
     current_service = None
     for row in table.find_all("tr"):
         cols = row.find_all(["td", "th"])
@@ -117,39 +136,42 @@ def parse_table(table):
         if not code:
             continue
         resource_type = code.get_text(strip=True)
-        a = resource_type_html.find("a")
-        doc_url = BASE_URL + a["href"] if a and a["href"].startswith("/") else a["href"] if a else None
-        constraints.append({
-            "service": current_service,
-            "namespace": resource_type.split('.')[0],
-            "resource_type": resource_type,
-            "launch_status": launch_status,
-            "doc_url": doc_url,
-        })
+        link = resource_type_html.find("a", href=True)
+        href = link.get("href") if isinstance(link, Tag) else None
+        doc_url = urljoin(BASE_URL, href) if isinstance(href, str) and href else None
+        constraints.append(
+            {
+                "service": current_service,
+                "namespace": resource_type.split(".")[0],
+                "resource_type": resource_type,
+                "launch_status": launch_status,
+                "doc_url": doc_url,
+            }
+        )
     return constraints
 
-OPERATIONS_TO_REMOVE = ['.matches(', '.startsWith(', '.endsWith(', '.contains(']
+
+OPERATIONS_TO_REMOVE = [".matches(", ".startsWith(", ".endsWith(", ".contains("]
+
+
 def _extract_resource_field(txt):
     txt = txt.strip('"')
     for operation in OPERATIONS_TO_REMOVE:
-        txt = txt.replace(operation, ' ')
+        txt = txt.replace(operation, " ")
     if not txt.startswith("resource."):
         return None
     # Fallback to previous split_ops logic for other operators (do this before regex, as it is faster)
-    split_ops = [
-        "=", "!", ">", "<", ">", "<", " "
-    ]
+    split_ops = ["=", "!", ">", "<", ">", "<", " "]
     for op in split_ops:
         if op in txt:
             txt = txt.split(op)[0]
     field = txt.strip()
-    if '(' in field:
+    if "(" in field:
         return None
     if field.startswith("resource."):
         return field
     return None
 
-from functools import lru_cache
 
 _MANAGED_SPARK_HEADING_TO_RESOURCE = {
     "supported-resources-batch": "dataproc.googleapis.com/Batch",
@@ -197,8 +219,7 @@ def _scrape_managed_spark_serverless(soup) -> dict[str, list[str]]:
 
 
 CUSTOM_SCRAPERS = {
-    "https://docs.cloud.google.com/managed-spark/docs/guides/custom-constraints-serverless":
-        _scrape_managed_spark_serverless,
+    "https://docs.cloud.google.com/managed-spark/docs/guides/custom-constraints-serverless": _scrape_managed_spark_serverless,
 }
 
 MAX_REST_REFERENCE_DEPTH = 10
@@ -215,7 +236,9 @@ def _fetch_soup(url: str) -> BeautifulSoup:
     return BeautifulSoup(resp.text, "html.parser")
 
 
-def _scrape_rest_reference_fields(url: str, prefix: str = "resource", stack: tuple = ()) -> set[str]:
+def _scrape_rest_reference_fields(
+    url: str, prefix: str = "resource", stack: tuple = ()
+) -> set[str]:
     """Recursively collect field paths from a REST API reference page.
 
     REST reference pages render each message as a table with id
@@ -239,7 +262,7 @@ def _scrape_rest_reference_fields(url: str, prefix: str = "resource", stack: tup
     """
     page, _, type_name = url.partition("#")
     table_id = f"{type_name}.FIELDS-table" if type_name else "FIELDS-table"
-    table = _fetch_soup(page).find("table", id=table_id)
+    table = cast(Tag | None, _fetch_soup(page).find("table", id=table_id))
     if table is None:
         raise ValueError(f"Could not find {table_id} in {page}")
     stack = stack + ((page, type_name),)
@@ -258,16 +281,24 @@ def _scrape_rest_reference_fields(url: str, prefix: str = "resource", stack: tup
             continue
         path = f"{prefix}.{name}"
         description = cells[1].get_text(" ", strip=True)
-        if "Output only." in description and path not in REST_REFERENCE_OUTPUT_ONLY_KEPT:
+        if (
+            "Output only." in description
+            and path not in REST_REFERENCE_OUTPUT_ONLY_KEPT
+        ):
             continue
         apitype = cells[1].find("code", class_="apitype")
         apitype_text = apitype.get_text(" ", strip=True) if apitype else ""
         link = apitype.find("a", href=True) if apitype else None
-        if (link and "/docs/reference/rest/" in link["href"]
-                and apitype_text.startswith(("object", "array (object"))):
+        if (
+            link
+            and "/docs/reference/rest/" in link["href"]
+            and apitype_text.startswith(("object", "array (object"))
+        ):
             nested_url = urljoin(page, link["href"])
             nested_page, _, nested_type = nested_url.partition("#")
-            if (nested_page, nested_type) not in stack and len(stack) <= MAX_REST_REFERENCE_DEPTH:
+            if (nested_page, nested_type) not in stack and len(
+                stack
+            ) <= MAX_REST_REFERENCE_DEPTH:
                 nested_fields = _scrape_rest_reference_fields(nested_url, path, stack)
                 if nested_fields:
                     fields |= nested_fields
@@ -302,7 +333,19 @@ def _parse_fields_reference_table(table) -> dict[str, list[str]]:
 
 
 @lru_cache(maxsize=300)
-def fetch_fields(doc_url) -> list | dict[list]:
+def fetch_fields(doc_url: str | None) -> list[str] | dict[str, list[str]]:
+    """Fetch supported fields, grouped by resource type when the page names them.
+
+    Args:
+        doc_url: Documentation URL from the services table, if available.
+
+    Returns:
+        Sorted field paths or a mapping of resource types to sorted paths.
+
+    Raises:
+        requests.RequestException: A documentation request failed.
+        ValueError: The field table or a linked reference has an unexpected layout.
+    """
     if not doc_url:
         return []
     try:
@@ -313,9 +356,9 @@ def fetch_fields(doc_url) -> list | dict[list]:
         if custom is not None:
             return custom(soup)
 
-        # Helper: parse a table and return a dict of resource_type -> set(fields)
-        def parse_resource_field_table(table):
-            header_cells = [th.get_text(strip=True).lower() for th in table.find_all("th")]
+        def parse_resource_field_table(
+            table: Tag, header_cells: list[str]
+        ) -> dict[str | None, set[str]]:
             resource_idx = None
             field_idx = None
             for i, h in enumerate(header_cells):
@@ -327,46 +370,39 @@ def fetch_fields(doc_url) -> list | dict[list]:
                 raise ValueError(f"Different table for resource types in {doc_url}")
             if field_idx and field_idx != 1:
                 raise ValueError(f"Different table for fields in {doc_url}")
-            resource_fields = {}
+            if field_idx is None:
+                return {}
+            resource_fields: dict[str | None, set[str]] = {}
             current_resource = None
             for row in table.find_all("tr"):
                 cells = row.find_all(["td", "th"])
                 if not cells or all(not c.get_text(strip=True) for c in cells):
                     continue
-                # If both resource and field columns
-                if resource_idx is not None and field_idx is not None:
-                    if len(cells) == 2:
-                        resource_val = cells[resource_idx].get_text(strip=True)
-                        current_resource = resource_val
-                        val = cells[field_idx].get_text(strip=True)
-                    elif len(cells) == 1:
-                        resource_val = current_resource
-                        val = cells[field_idx-1].get_text(strip=True)
+                if resource_idx is None:
+                    field_cell = cells[field_idx]
+                elif len(cells) == 2:
+                    current_resource = cells[resource_idx].get_text(strip=True)
+                    field_cell = cells[field_idx]
+                elif len(cells) == 1:
+                    # A rowspan on the preceding resource covers this row.
+                    field_cell = cells[0]
+                else:
+                    continue
+                for item in field_cell.find_all("li") or [field_cell]:
+                    val = item.get_text(strip=True)
                     if val and "field" not in val.lower():
                         if not val.startswith("resource."):
                             val = "resource." + val
-                        resource_fields.setdefault(resource_val, set()).add(val)
-                # If only field columns (single resource type for this doc)
-                elif resource_idx is None and field_idx is not None:
-                    val = cells[field_idx].get_text(strip=True)
-                    if val and "field" not in val.lower():
-                        if not val.startswith("resource."):
-                            val = "resource." + val
-                        resource_fields.setdefault(None, set()).add(val)
+                        resource_fields.setdefault(current_resource, set()).add(val)
             return resource_fields
 
-        # Generalised: If there is a table with a "field" header, extract fields as per table structure
-        table = None
-        for t in soup.find_all("table"):
-            headers = [th.get_text(strip=True).lower() for th in t.find_all("th")]
-            if any("field" in h for h in headers):
-                table = t
-                break
-        if table:
+        for table in soup.find_all("table"):
             headers = [th.get_text(strip=True).lower() for th in table.find_all("th")]
+            if not any("field" in h for h in headers):
+                continue
             if any("field" in h and "reference" in h for h in headers):
                 return _parse_fields_reference_table(table)
-            resource_fields = parse_resource_field_table(table)
+            resource_fields = parse_resource_field_table(table, headers)
             # If only one resource_type in this doc, attach all fields to it
             if None in resource_fields:
                 # Try to infer the resource_type from the doc context
@@ -394,7 +430,15 @@ def fetch_fields(doc_url) -> list | dict[list]:
         print(f"Failed to fetch fields from {doc_url}: {e}")
         raise
 
-def main():
+
+def main() -> None:
+    """Fetch the supported resources and write their field lists to the directory.
+
+    Raises:
+        requests.RequestException: A required documentation request failed.
+        ValueError: The documentation layout was not recognized.
+        OSError: The directory could not be written.
+    """
     print("Fetching main table...")
     table = fetch_main_table()
     print("Parsing table...")
@@ -407,29 +451,25 @@ def main():
             print(f"Overwrite {original} to {OVERWRITE_URL[original]}")
             c["doc_url"] = OVERWRITE_URL[original]
 
-    # Count how many times each doc_url appears in constraints
-    url_count = {}
-    for c in constraints:
-        if c["doc_url"]:
-            url_count[c["doc_url"]] = url_count.get(c["doc_url"], 0) + 1
+    url_count = Counter(c["doc_url"] for c in constraints if c["doc_url"])
 
     for c in constraints:
         if c["doc_url"]:
             time.sleep(0.5)  # Be polite to GCP docs
-            # Attempt to fetch fields; if this specific doc returns a 404, skip it (temporary bypass until 2025-11-03)
             try:
                 fields = fetch_fields(c["doc_url"])
             except requests.exceptions.HTTPError as http_err:
-                if (c['doc_url'] in URLS_WITH_TEMPORARY_ISSUES
-                        and getattr(http_err.response, "status_code", None) == 404
-                        and datetime.now(timezone.utc) < URLS_WITH_TEMPORARY_ISSUES[c['doc_url']]
-                    ):
+                if (
+                    c["doc_url"] in URLS_WITH_TEMPORARY_ISSUES
+                    and getattr(http_err.response, "status_code", None) == 404
+                    and datetime.now(UTC) < URLS_WITH_TEMPORARY_ISSUES[c["doc_url"]]
+                ):
                     continue
                 raise
             if isinstance(fields, list) and url_count[c["doc_url"]] == 1:
                 c["fields"] = fields
             elif isinstance(fields, dict):
-                c["fields"] = fields.get(c['resource_type'], [])
+                c["fields"] = fields.get(c["resource_type"], [])
             else:
                 c["fields"] = []
         else:
@@ -438,7 +478,7 @@ def main():
     try:
         repo_root = Path(__file__).resolve().parents[2]
         out_path = repo_root / "custom_constraints.json"
-    except Exception:
+    except (OSError, RuntimeError, IndexError):
         out_path = Path.cwd() / "custom_constraints.json"
     try:
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -450,6 +490,7 @@ def main():
         with fallback_path.open("w", encoding="utf-8") as f:
             json.dump(out, f, indent=2, ensure_ascii=False)
         print(f"Wrote {fallback_path}")
+
 
 if __name__ == "__main__":
     main()
