@@ -63,7 +63,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Backup for GKE**
 
 - [gkebackup.googleapis.com/Backup](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/backup-for-gke/how-to/create-custom-constraints) (3 fields)
-- [gkebackup.googleapis.com/BackupPlan](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/backup-for-gke/how-to/create-custom-constraints) (20 fields)
+- [gkebackup.googleapis.com/BackupPlan](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/backup-for-gke/how-to/create-custom-constraints) (24 fields)
 - [gkebackup.googleapis.com/Restore](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/backup-for-gke/how-to/create-custom-constraints) (13 fields)
 - [gkebackup.googleapis.com/RestorePlan](https://docs.cloud.google.com/kubernetes-engine/docs/add-on/backup-for-gke/how-to/create-custom-constraints) (35 fields)
 
@@ -177,8 +177,8 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Cloud Interconnect**
 
-- [compute.googleapis.com/Interconnect](https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/custom-constraints) (15 fields)
-- [compute.googleapis.com/InterconnectAttachment](https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/custom-constraints) (14 fields)
+- [compute.googleapis.com/Interconnect](https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/custom-constraints) (21 fields)
+- [compute.googleapis.com/InterconnectAttachment](https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/custom-constraints) (26 fields)
 
 **Cloud Key Management Service**
 
@@ -193,9 +193,9 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Cloud Load Balancing**
 
 - [compute.googleapis.com/BackendBucket](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (20 fields)
-- [compute.googleapis.com/BackendService](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (96 fields)
+- [compute.googleapis.com/BackendService](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (111 fields)
 - [compute.googleapis.com/ForwardingRule](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (22 fields)
-- [compute.googleapis.com/HealthCheck](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (40 fields)
+- [compute.googleapis.com/HealthCheck](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (43 fields)
 - [compute.googleapis.com/InstanceGroup](https://docs.cloud.google.com/compute/docs/access/custom-constraints) (4 fields)
 - [compute.googleapis.com/NetworkEndpointGroup](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (17 fields)
 - [compute.googleapis.com/SslPolicy](https://docs.cloud.google.com/compute/docs/access/custom-constraints)
@@ -205,24 +205,24 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - [compute.googleapis.com/TargetInstance](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (3 fields)
 - [compute.googleapis.com/TargetPool](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (4 fields)
 - [compute.googleapis.com/TargetSslProxy](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (3 fields)
-- [compute.googleapis.com/TargetTcpProxy](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (4 fields)
-- [compute.googleapis.com/UrlMap](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (230 fields)
-- [networkservices.googleapis.com/ServiceLbPolicy](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (5 fields)
+- [compute.googleapis.com/TargetTcpProxy](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (5 fields)
+- [compute.googleapis.com/UrlMap](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (326 fields)
+- [networkservices.googleapis.com/ServiceLbPolicy](https://docs.cloud.google.com/load-balancing/docs/custom-constraints) (7 fields)
 
 **Cloud Logging**
 
 - [logging.googleapis.com/Link](https://docs.cloud.google.com/logging/docs/custom-constraints) (1 field)
 - [logging.googleapis.com/LogBucket](https://docs.cloud.google.com/logging/docs/custom-constraints) (6 fields)
-- [logging.googleapis.com/LogMetric](https://docs.cloud.google.com/logging/docs/custom-constraints) (19 fields)
-- [logging.googleapis.com/LogSink](https://docs.cloud.google.com/logging/docs/custom-constraints) (10 fields)
+- [logging.googleapis.com/LogMetric](https://docs.cloud.google.com/logging/docs/custom-constraints) (14 fields)
+- [logging.googleapis.com/LogSink](https://docs.cloud.google.com/logging/docs/custom-constraints) (12 fields)
 - [logging.googleapis.com/LogView](https://docs.cloud.google.com/logging/docs/custom-constraints) (2 fields)
 - [logging.googleapis.com/SavedQuery](https://docs.cloud.google.com/logging/docs/custom-constraints) (5 fields)
 
 **Cloud Monitoring**
 
-- [monitoring.googleapis.com/AlertPolicy](https://docs.cloud.google.com/monitoring/docs/custom-constraints) (60 fields)
+- [monitoring.googleapis.com/AlertPolicy](https://docs.cloud.google.com/monitoring/docs/custom-constraints) (62 fields)
 - [monitoring.googleapis.com/NotificationChannel](https://docs.cloud.google.com/monitoring/docs/custom-constraints) (4 fields)
-- [monitoring.googleapis.com/Snooze](https://docs.cloud.google.com/monitoring/docs/custom-constraints) (4 fields)
+- [monitoring.googleapis.com/Snooze](https://docs.cloud.google.com/monitoring/docs/custom-constraints) (5 fields)
 
 **Cloud Next Generation Firewall**
 
@@ -235,7 +235,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Cloud Router, Cloud NAT**
 
-- [compute.googleapis.com/Router](https://docs.cloud.google.com/network-connectivity/docs/router/how-to/custom-constraints) (55 fields)
+- [compute.googleapis.com/Router](https://docs.cloud.google.com/network-connectivity/docs/router/how-to/custom-constraints) (56 fields)
 
 **Cloud Run**
 
@@ -268,19 +268,24 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Cloud Storage**
 
 - [storage.googleapis.com/Bucket](https://docs.cloud.google.com/storage/docs/custom-constraints) (45 fields)
+- [storagebatchoperations.googleapis.com/Job](https://docs.cloud.google.com/storage/docs/batch-operations/custom-constraints)
+
+**Cloud Storage for Firebase**
+
+- [firebasestorage.googleapis.com/DefaultBucket](https://firebase.google.com/docs/storage/custom-constraints) (2 fields)
 
 **Cloud VPN**
 
 - [compute.googleapis.com/ExternalVpnGateway](https://docs.cloud.google.com/network-connectivity/docs/vpn/how-to/custom-constraints) (5 fields)
 - [compute.googleapis.com/TargetVpnGateway](https://docs.cloud.google.com/network-connectivity/docs/vpn/how-to/custom-constraints) (3 fields)
 - [compute.googleapis.com/VpnGateway](https://docs.cloud.google.com/network-connectivity/docs/vpn/how-to/custom-constraints) (6 fields)
-- [compute.googleapis.com/VpnTunnel](https://docs.cloud.google.com/network-connectivity/docs/vpn/how-to/custom-constraints) (13 fields)
+- [compute.googleapis.com/VpnTunnel](https://docs.cloud.google.com/network-connectivity/docs/vpn/how-to/custom-constraints) (20 fields)
 
 **Cloud Workstations**
 
-- [workstations.googleapis.com/Workstation](https://docs.cloud.google.com/workstations/docs/custom-constraints) (5 fields)
-- [workstations.googleapis.com/WorkstationCluster](https://docs.cloud.google.com/workstations/docs/custom-constraints) (9 fields)
-- [workstations.googleapis.com/WorkstationConfig](https://docs.cloud.google.com/workstations/docs/custom-constraints) (55 fields)
+- [workstations.googleapis.com/Workstation](https://docs.cloud.google.com/workstations/docs/custom-constraints) (7 fields)
+- [workstations.googleapis.com/WorkstationCluster](https://docs.cloud.google.com/workstations/docs/custom-constraints) (11 fields)
+- [workstations.googleapis.com/WorkstationConfig](https://docs.cloud.google.com/workstations/docs/custom-constraints) (64 fields)
 
 **Colab Enterprise**
 
@@ -371,9 +376,23 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 - [firestore.googleapis.com/Database](https://docs.cloud.google.com/firestore/docs/custom-constraints) (14 fields)
 
+**Gemini Enterprise**
+
+- [discoveryengine.googleapis.com/DataConnector](https://docs.cloud.google.com/gemini/enterprise/docs/org-policy-custom-constraints) (25 fields)
+- discoveryengine.googleapis.com/DataStore
+- discoveryengine.googleapis.com/Engine
+
 **Gemini Enterprise Agent Platform**
 
 - [aiplatform.googleapis.com/ReasoningEngine](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-constraints) (42 fields)
+
+**Gemini Enterprise Agent Platform Workbench**
+
+- [notebooks.googleapis.com/Instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/custom-constraints) (33 fields)
+
+**Gemini for financial services**
+
+- agenticapplications.googleapis.com/AnalystAgentPersona
 
 **GKE**
 
@@ -390,6 +409,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 - gkehub.googleapis.com/Fleet
 - gkehub.googleapis.com/Membership
 - gkehub.googleapis.com/MembershipBinding
+- gkehub.googleapis.com/MembershipFeature
 - gkehub.googleapis.com/Namespace
 - gkehub.googleapis.com/RBACRoleBinding
 - gkehub.googleapis.com/Scope
@@ -407,10 +427,10 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **GKE On-Prem API**
 
-- [gkeonprem.googleapis.com/BareMetalAdminCluster](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/reference/custom-constraints) (33 fields)
+- [gkeonprem.googleapis.com/BareMetalAdminCluster](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/reference/custom-constraints) (51 fields)
 - [gkeonprem.googleapis.com/BareMetalCluster](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/reference/custom-constraints) (68 fields)
 - [gkeonprem.googleapis.com/BareMetalNodePool](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/reference/custom-constraints) (13 fields)
-- [gkeonprem.googleapis.com/VmwareAdminCluster](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/reference/custom-constraints) (50 fields)
+- [gkeonprem.googleapis.com/VmwareAdminCluster](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/reference/custom-constraints) (54 fields)
 - [gkeonprem.googleapis.com/VmwareCluster](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/reference/custom-constraints) (60 fields)
 - [gkeonprem.googleapis.com/VmwareNodePool](https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/reference/custom-constraints) (20 fields)
 
@@ -455,6 +475,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Identity and Access Management**
 
 - [iam.googleapis.com/AllowPolicy](https://docs.cloud.google.com/iam/docs/org-policy-custom-constraints) (2 fields)
+- iam.googleapis.com/PolicyBinding
 - [iam.googleapis.com/ServiceAccount](https://docs.cloud.google.com/iam/docs/service-accounts-custom-constraints)
 - [iam.googleapis.com/ServiceAccountKey](https://docs.cloud.google.com/iam/docs/service-accounts-custom-constraints)
 - [iam.googleapis.com/WorkloadIdentityPool](https://docs.cloud.google.com/iam/docs/workload-identity-federation-custom-constraints) (11 fields)
@@ -499,8 +520,8 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Live Stream API**
 
 - [livestream.googleapis.com/Asset](https://docs.cloud.google.com/livestream/docs/custom-constraints) (4 fields)
-- [livestream.googleapis.com/Channel](https://docs.cloud.google.com/livestream/docs/custom-constraints) (65 fields)
-- [livestream.googleapis.com/Input](https://docs.cloud.google.com/livestream/docs/custom-constraints) (12 fields)
+- [livestream.googleapis.com/Channel](https://docs.cloud.google.com/livestream/docs/custom-constraints) (76 fields)
+- [livestream.googleapis.com/Input](https://docs.cloud.google.com/livestream/docs/custom-constraints) (13 fields)
 
 **Managed Service for Apache Airflow**
 
@@ -519,6 +540,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Memorystore**
 
+- [memorystore.googleapis.com/Instance](https://docs.cloud.google.com/memorystore/docs/valkey/use-custom-org-policies) (31 fields)
 - [redis.googleapis.com/Instance](https://docs.cloud.google.com/memorystore/docs/redis/custom-constraints) (26 fields)
 
 **Memorystore for Redis Cluster**
@@ -534,7 +556,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 - [networkconnectivity.googleapis.com/Group](https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/how-to/org-policy-constraints) (2 fields)
 - [networkconnectivity.googleapis.com/Hub](https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/how-to/org-policy-constraints) (4 fields)
-- [networkconnectivity.googleapis.com/InternalRange](https://docs.cloud.google.com/vpc/docs/custom-constraints) (15 fields)
+- [networkconnectivity.googleapis.com/InternalRange](https://docs.cloud.google.com/vpc/docs/custom-constraints) (16 fields)
 - [networkconnectivity.googleapis.com/PolicyBasedRoute](https://docs.cloud.google.com/vpc/docs/custom-constraints) (11 fields)
 - [networkconnectivity.googleapis.com/RegionalEndpoint](https://docs.cloud.google.com/vpc/docs/custom-constraints) (6 fields)
 - [networkconnectivity.googleapis.com/Spoke](https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/how-to/org-policy-constraints) (31 fields)
@@ -551,15 +573,15 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Pub/Sub**
 
-- [pubsub.googleapis.com/Schema](https://docs.cloud.google.com/pubsub/docs/custom-constraints) (3 fields)
-- [pubsub.googleapis.com/Snapshot](https://docs.cloud.google.com/pubsub/docs/custom-constraints) (3 fields)
-- [pubsub.googleapis.com/Subscription](https://docs.cloud.google.com/pubsub/docs/custom-constraints) (44 fields)
-- [pubsub.googleapis.com/Topic](https://docs.cloud.google.com/pubsub/docs/custom-constraints) (41 fields)
+- [pubsub.googleapis.com/Schema](https://docs.cloud.google.com/pubsub/docs/custom-constraints) (5 fields)
+- [pubsub.googleapis.com/Snapshot](https://docs.cloud.google.com/pubsub/docs/custom-constraints) (4 fields)
+- [pubsub.googleapis.com/Subscription](https://docs.cloud.google.com/pubsub/docs/custom-constraints) (48 fields)
+- [pubsub.googleapis.com/Topic](https://docs.cloud.google.com/pubsub/docs/custom-constraints) (44 fields)
 
 **reCAPTCHA**
 
 - [recaptchaenterprise.googleapis.com/FirewallPolicy](https://docs.cloud.google.com/recaptcha/docs/custom-constraints) (7 fields)
-- [recaptchaenterprise.googleapis.com/Key](https://docs.cloud.google.com/recaptcha/docs/custom-constraints) (18 fields)
+- [recaptchaenterprise.googleapis.com/Key](https://docs.cloud.google.com/recaptcha/docs/custom-constraints) (20 fields)
 
 **Resource Manager**
 
@@ -572,7 +594,15 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Secure Source Manager**
 
-- [securesourcemanager.googleapis.com/Instance](https://docs.cloud.google.com/secure-source-manager/docs/custom-constraints) (6 fields)
+- [securesourcemanager.googleapis.com/Instance](https://docs.cloud.google.com/secure-source-manager/docs/custom-constraints) (10 fields)
+
+**Secure Web Proxy**
+
+- [networksecurity.googleapis.com/AuthzPolicy](https://docs.cloud.google.com/secure-web-proxy/docs/custom-constraints) (181 fields)
+- [networksecurity.googleapis.com/GatewaySecurityPolicy](https://docs.cloud.google.com/secure-web-proxy/docs/custom-constraints) (3 fields)
+- [networksecurity.googleapis.com/GatewaySecurityPolicyRule](https://docs.cloud.google.com/secure-web-proxy/docs/custom-constraints) (8 fields)
+- [networksecurity.googleapis.com/TlsInspectionPolicy](https://docs.cloud.google.com/secure-web-proxy/docs/custom-constraints) (8 fields)
+- [networksecurity.googleapis.com/UrlList](https://docs.cloud.google.com/secure-web-proxy/docs/custom-constraints) (3 fields)
 
 **Security Command Center**
 
@@ -600,8 +630,8 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Service Extensions**
 
-- [networkservices.googleapis.com/LbRouteExtension](https://docs.cloud.google.com/service-extensions/docs/custom-constraints) (12 fields)
-- [networkservices.googleapis.com/LbTrafficExtension](https://docs.cloud.google.com/service-extensions/docs/custom-constraints) (12 fields)
+- [networkservices.googleapis.com/LbRouteExtension](https://docs.cloud.google.com/service-extensions/docs/custom-constraints) (14 fields)
+- [networkservices.googleapis.com/LbTrafficExtension](https://docs.cloud.google.com/service-extensions/docs/custom-constraints) (14 fields)
 
 **Service Management**
 
@@ -615,12 +645,12 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 - [spanner.googleapis.com/Backup](https://docs.cloud.google.com/spanner/docs/spanner-custom-constraints) (4 fields)
 - [spanner.googleapis.com/Database](https://docs.cloud.google.com/spanner/docs/spanner-custom-constraints) (2 fields)
-- [spanner.googleapis.com/Instance](https://docs.cloud.google.com/spanner/docs/spanner-custom-constraints) (13 fields)
+- [spanner.googleapis.com/Instance](https://docs.cloud.google.com/spanner/docs/spanner-custom-constraints) (25 fields)
 - [spanner.googleapis.com/InstanceConfig](https://docs.cloud.google.com/spanner/docs/spanner-custom-constraints) (7 fields)
 
 **Storage Transfer Service**
 
-- [storagetransfer.googleapis.com/TransferJob](https://docs.cloud.google.com/storage-transfer/docs/custom-constraints) (102 fields)
+- [storagetransfer.googleapis.com/TransferJob](https://docs.cloud.google.com/storage-transfer/docs/custom-constraints) (104 fields)
 
 **Vector Search**
 
@@ -650,10 +680,10 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Virtual Private Cloud**
 
 - [compute.googleapis.com/Address](https://docs.cloud.google.com/vpc/docs/custom-constraints) (11 fields)
-- [compute.googleapis.com/Network](https://docs.cloud.google.com/vpc/docs/custom-constraints) (21 fields)
+- [compute.googleapis.com/Network](https://docs.cloud.google.com/vpc/docs/custom-constraints) (22 fields)
 - [compute.googleapis.com/PacketMirroring](https://docs.cloud.google.com/vpc/docs/custom-constraints) (12 fields)
 - [compute.googleapis.com/Route](https://docs.cloud.google.com/vpc/docs/custom-constraints) (11 fields)
-- [compute.googleapis.com/Subnetwork](https://docs.cloud.google.com/vpc/docs/custom-constraints) (18 fields)
+- [compute.googleapis.com/Subnetwork](https://docs.cloud.google.com/vpc/docs/custom-constraints) (25 fields)
 
 **Web Security Scanner**
 
@@ -661,7 +691,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 
 **Workflows**
 
-- [workflows.googleapis.com/Workflow](https://docs.cloud.google.com/workflows/docs/custom-constraints) (9 fields)
+- [workflows.googleapis.com/Workflow](https://docs.cloud.google.com/workflows/docs/custom-constraints) (8 fields)
 
 ## Automation
 
