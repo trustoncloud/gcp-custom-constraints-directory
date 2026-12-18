@@ -268,7 +268,6 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **Cloud Storage**
 
 - [storage.googleapis.com/Bucket](https://docs.cloud.google.com/storage/docs/custom-constraints) (45 fields)
-- [storagebatchoperations.googleapis.com/Job](https://docs.cloud.google.com/storage/docs/batch-operations/custom-constraints)
 
 **Cloud Storage for Firebase**
 
@@ -581,7 +580,7 @@ Regularly-updated directory of all custom constraint resource types and fields a
 **reCAPTCHA**
 
 - [recaptchaenterprise.googleapis.com/FirewallPolicy](https://docs.cloud.google.com/recaptcha/docs/custom-constraints) (7 fields)
-- [recaptchaenterprise.googleapis.com/Key](https://docs.cloud.google.com/recaptcha/docs/custom-constraints) (20 fields)
+- [recaptchaenterprise.googleapis.com/Key](https://docs.cloud.google.com/recaptcha/docs/custom-constraints) (21 fields)
 
 **Resource Manager**
 

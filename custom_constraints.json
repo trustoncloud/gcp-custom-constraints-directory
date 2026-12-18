@@ -1036,7 +1036,7 @@
       "service": "BigQuery",
       "namespace": "bigquery",
       "resource_type": "bigquery.googleapis.com/Routine",
-      "launch_status": "Preview",
+      "launch_status": "GA",
       "doc_url": "https://docs.cloud.google.com/bigquery/docs/custom-constraints",
       "fields": [
         "resource.routineReference.datasetId",
@@ -4418,13 +4418,6 @@
         "resource.website.mainPageSuffix",
         "resource.website.notFoundPage"
       ]
-    },
-    {
-      "service": "Cloud Storage",
-      "namespace": "storagebatchoperations",
-      "resource_type": "storagebatchoperations.googleapis.com/Job",
-      "launch_status": "GA",
-      "doc_url": "https://docs.cloud.google.com/storage/docs/batch-operations/custom-constraints"
     },
     {
       "service": "Cloud Storage for Firebase",
@@ -8942,6 +8935,7 @@
         "resource.iosSettings.allowAllBundleIds",
         "resource.iosSettings.allowedBundleIds",
         "resource.iosSettings.appleDeveloperId.keyId",
+        "resource.iosSettings.appleDeveloperId.privateKey",
         "resource.iosSettings.appleDeveloperId.teamId",
         "resource.name",
         "resource.testingOptions.testingChallenge",
